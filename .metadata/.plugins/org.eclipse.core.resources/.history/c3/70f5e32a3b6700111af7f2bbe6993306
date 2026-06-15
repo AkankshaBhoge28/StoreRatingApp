@@ -1,0 +1,5 @@
+package com.example.StoreRating.Enum;
+
+public enum Role {
+
+}

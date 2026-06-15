@@ -1,0 +1,22 @@
+package com.example.StoreRating.service;
+
+public class Authentication {
+	 private final UserRepository userRepository;
+	    private final PasswordEncoder passwordEncoder;
+
+	    public User register(RegisterRequest request) {
+
+	        User user = new User();
+
+	        user.setName(request.getName());
+	        user.setEmail(request.getEmail());
+	        user.setAddress(request.getAddress());
+
+	        user.setPassword(
+	                passwordEncoder.encode(request.getPassword()));
+
+	        user.setRole(Role.USER);
+
+	        return userRepository.save(user);
+	    }
+}

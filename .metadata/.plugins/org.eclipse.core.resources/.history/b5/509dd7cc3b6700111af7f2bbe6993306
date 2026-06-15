@@ -1,0 +1,26 @@
+package com.example.StoreRating.entity;
+
+package com.example.store_rating.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+@Data
+@Entity
+@Table(uniqueConstraints = {
+        @UniqueConstraint(columnNames = {"user_id", "store_id"})
+})
+public class Rating {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private Integer rating;
+
+    @ManyToOne
+    private User user;
+
+    @ManyToOne
+    private Store store;
+}

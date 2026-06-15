@@ -1,0 +1,9 @@
+package com.example.StoreRating.repositry;
+
+public interface Rating {
+	 Optional<Rating> findByUserIdAndStoreId(Long userId, Long storeId);
+
+	    List<Rating> findByStoreId(Long storeId);
+
+	    long count();
+}

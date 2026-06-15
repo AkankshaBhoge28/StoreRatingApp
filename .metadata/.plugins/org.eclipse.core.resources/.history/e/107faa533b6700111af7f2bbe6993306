@@ -1,0 +1,5 @@
+package com.example.StoreRating.entity;
+
+public class Users {
+
+}

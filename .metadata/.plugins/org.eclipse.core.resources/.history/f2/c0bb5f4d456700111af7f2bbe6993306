@@ -1,0 +1,16 @@
+package com.example.StoreRating.repositry;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface Rating extends JpaRepository<Rating,Long>{
+	 Optional<Rating> findByUserIdAndStoreId(Long userId, Long storeId);
+
+	    List<Rating> findByStoreId(Long storeId);
+
+	    long count();
+}

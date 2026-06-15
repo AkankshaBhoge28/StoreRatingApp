@@ -1,0 +1,9 @@
+package com.example.StoreRating.repositry;
+
+@Repository
+public interface StoreRepository extends JpaRepository<Store, Long> {
+
+    List<Store> findByStoreNameContainingIgnoreCase(String name);
+
+    List<Store> findByAddressContainingIgnoreCase(String address);
+}

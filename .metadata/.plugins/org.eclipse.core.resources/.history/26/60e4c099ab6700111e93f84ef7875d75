@@ -1,0 +1,28 @@
+package com.example.StoreRating.service;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import org.springframework.stereotype.Service;
+
+import com.example.StoreRating.repositry.RatingRespository;
+import com.example.StoreRating.repositry.StoreRepository;
+import com.example.StoreRating.repositry.UserRepository;
+
+@Service
+public class AdminService {
+	 private final UserRepository userRepository;
+	    private final StoreRepository storeRepository;
+	    private final RatingRespository ratingRepository;
+
+	    public Map<String, Object> dashboard() {
+
+	        Map<String, Object> map = new HashMap()();
+
+	        map.put("Total Users", userRepository.count());
+	        map.put("Total Stores", storeRepository.count());
+	        map.put("Total Ratings", ratingRepository.count());
+
+	        return map;
+	    }
+}

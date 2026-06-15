@@ -1,0 +1,30 @@
+package com.example.StoreRating.entity;
+
+import com.example.StoreRating.Enum.Role;
+
+import jakarta.annotation.Generated;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.Id;
+
+@Entity
+public class Users {
+	@Id
+    @Generated(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String name;
+
+    @Column(unique = true)
+    private String email;
+
+    private String address;
+
+    private String password;
+
+    @Enumerated(EnumType.STRING)
+    private Role role;
+	
+}

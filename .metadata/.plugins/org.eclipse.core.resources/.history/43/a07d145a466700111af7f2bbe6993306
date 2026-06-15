@@ -1,0 +1,23 @@
+package com.example.StoreRating.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.example.StoreRating.repositry.RatingRespository;
+
+@Service
+public class RatingService {
+	 @Autowired
+	    private RatingRespository ratingRepository;
+
+	    public Double getAverageRating(Long storeId) {
+
+	        List<Rating> ratings =
+	                ratingRepository.findByStoreId(storeId);
+
+	        return ratings.stream()
+	                .mapToInt(Rating::getRating)
+	                .average()
+	                .orElse(0.0);
+	    }
+}

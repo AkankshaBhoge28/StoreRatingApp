@@ -1,0 +1,17 @@
+package com.example.StoreRating.service;
+
+public class RatingService {
+	 @Autowired
+	    private RatingRepository ratingRepository;
+
+	    public Double getAverageRating(Long storeId) {
+
+	        List<Rating> ratings =
+	                ratingRepository.findByStoreId(storeId);
+
+	        return ratings.stream()
+	                .mapToInt(Rating::getRating)
+	                .average()
+	                .orElse(0.0);
+	    }
+}

@@ -1,0 +1,5 @@
+package com.example.StoreRating.repositry;
+
+public class UsersRepository  extends JpaRepository<User, Long>{
+	 Optional<User> findByEmail(String email);
+}

@@ -1,0 +1,23 @@
+package com.example.StoreRating.service;
+
+public class OwnerService {
+	 @Autowired
+	    private RatingRepository ratingRepository;
+
+	    public OwnerDashboardDto dashboard(
+	            Long ownerId){
+
+	        OwnerDashboardDto dto =
+	                new OwnerDashboardDto();
+
+	        dto.setAverageRating(
+	                ratingRepository
+	                .averageByOwner(ownerId));
+
+	        dto.setRatings(
+	                ratingRepository
+	                .getRatingsByOwner(ownerId));
+
+	        return dto;
+	    }
+}

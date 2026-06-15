@@ -1,0 +1,20 @@
+package com.example.StoreRating.entity;
+
+import jakarta.persistence.Entity;
+
+@Entity
+public class Strore {
+	 @Id
+	    @GeneratedValue(strategy = GenerationType.IDENTITY)
+	    private Long id;
+
+	    private String storeName;
+
+	    private String email;
+
+	    private String address;
+
+	    @ManyToOne
+	    @JoinColumn(name = "owner_id")
+	    private User owner;
+}

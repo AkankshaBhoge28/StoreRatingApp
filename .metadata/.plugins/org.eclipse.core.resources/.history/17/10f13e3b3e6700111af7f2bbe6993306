@@ -1,0 +1,18 @@
+package com.example.StoreRating.dto;
+
+public class RegisterReq {
+	 @Size(min = 20, max = 60)
+	    private String name;
+
+	    @Email
+	    private String email;
+
+	    @Size(max = 400)
+	    private String address;
+
+	    @Pattern(
+	        regexp = "^(?=.*[A-Z])(?=.*[@#$%^&+=!]).{8,16}$",
+	        message = "Password must contain uppercase and special character"
+	    )
+	    private String password;
+}

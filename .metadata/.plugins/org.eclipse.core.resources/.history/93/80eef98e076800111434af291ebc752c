@@ -1,0 +1,5 @@
+package com.example.StoreRating.dto;
+
+public class DashboardDto {
+
+}
